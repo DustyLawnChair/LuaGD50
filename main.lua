@@ -24,13 +24,13 @@ Class = require 'class'
     our Paddle class, which stores position and dimensions for each Paddle
     and the logic for rendering them
 ]]
-require 'Paddle'
+-- require 'Paddle'
 
 --[[
     our Ball class, which isn't much different than a Paddle structure-wise
     but which will mechanically function very differently
 ]]
-require 'Ball'
+-- require 'Ball'
 
 
 
@@ -46,13 +46,13 @@ WINDOW_HEIGHT = 720
 function love.load()
     love.window.setMode(WINDOW_WIDTH, WINDOW_HEIGHT, {
         fullscreen = false;
-        resizeable = false;
+        resizable = true;
         vsync = false;
     })
 end
 
 
-
+-- this howe we puitting shit on the screen naaaaaaaa
 function love.draw()
     love.graphics.printf(
         'Hello Pong!',             -- text to render
@@ -61,3 +61,4 @@ function love.draw()
         WINDOW_WIDTH,              -- number of pixels to center within ()
         'center')
 end
+
