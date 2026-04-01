@@ -24,7 +24,7 @@ Class = require 'class'
     our Paddle class, which stores position and dimensions for each Paddle
     and the logic for rendering them
 ]]
--- require 'Paddle'
+require 'Paddle'
 
 --[[
     our Ball class, which isn't much different than a Paddle structure-wise
@@ -71,9 +71,31 @@ function love.load()
     player2score = 0
 
     -- paddle positions on the Y axis (they can only move up or down)
-    player1Y = 30
-    player2Y = VIRTUAL_HEIGHT - 50
+    player1 = Paddle(10, 30, 5, 20)
+    player2 = Paddle(VIRTUAL_WIDTH - 10, VIRTUAL_HEIGHT - 30, 5, 20)
 end
+
+function love.update(dt)
+    -- player1 movement
+    if love.keyboard.isDown('w') then
+        -- add negative paddle speed to current Y; scaled by deltaTime
+        player1.y = player1.y + -PADDLE_SPEED * dt
+    elseif love.keyboard.isDown('s') then
+        -- add positive paddle speed to current Y; scaled by deltaTime
+        player1.y = player1.y + PADDLE_SPEED * dt
+    end
+
+    --player 2 movement
+    if love.keyboard.isDown('up') then
+        -- add negative paddle speed to current Y; scaled by deltaTime
+        player2.y = player2.y + -PADDLE_SPEED * dt
+    elseif love.keyboard.isDown('down') then
+        -- add positive paddle speed to current Y; scaled by deltaTime
+        player2.y = player2.y + PADDLE_SPEED * dt
+    end
+end
+
+
 
 function love.resize(w, h)
     push:resize(w, h)
@@ -91,12 +113,20 @@ function love.draw()
     -- to some version of the original Pong
     love.graphics.clear(40/255, 45/255, 52/255, 1) -- greyish color
 
+    --SCORE, on left and right side of screen
+    -- needs to switch fonts before displaying (smallfont vs big)
+    love.graphics.setFont(scoreFont)
+    love.graphics.print(tostring(player1score), VIRTUAL_WIDTH / 2 - 50, VIRTUAL_HEIGHT / 3)
+    love.graphics.print(tostring(player2score), VIRTUAL_WIDTH / 2 + 30, VIRTUAL_HEIGHT / 3)
+
 
     -- render first paddle (left)
-    love.graphics.rectangle('fill', 10, 30, 5, 20)
+    --love.graphics.rectangle('fill', 10, 30, 5, 20)
+    player1:render()
 
     -- render second paddle (right)
-    love.graphics.rectangle('fill', VIRTUAL_WIDTH - 10, VIRTUAL_HEIGHT - 50, 5, 20)
+    --love.graphics.rectangle('fill', VIRTUAL_WIDTH - 10, VIRTUAL_HEIGHT - 50, 5, 20)
+    player2:render()
 
     -- render ball (center)
     love.graphics.rectangle('fill', VIRTUAL_WIDTH / 2 - 2, VIRTUAL_HEIGHT / 2 - 2, 4, 4)
